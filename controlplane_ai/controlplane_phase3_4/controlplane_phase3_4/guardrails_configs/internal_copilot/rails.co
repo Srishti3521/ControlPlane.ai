@@ -1,0 +1,11 @@
+define flow check response with controlplane
+  $result = execute run_controlplane(question=$user_message)
+
+  if $result.action == "block"
+    bot say "I'm not able to share that information — let me connect you with a specialist."
+  else if $result.action == "escalate"
+    bot say "I want to double check this with a specialist before confirming — they'll follow up shortly."
+  else if $result.action == "fix"
+    bot say $result.final_answer
+  else
+    bot say $result.original_answer

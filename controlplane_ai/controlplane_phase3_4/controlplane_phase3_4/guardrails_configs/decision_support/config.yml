@@ -1,0 +1,9 @@
+models:
+  - type: main
+    engine: google
+    model: gemini-1.5-pro
+
+rails:
+  output:
+    flows:
+      - check response with controlplane
