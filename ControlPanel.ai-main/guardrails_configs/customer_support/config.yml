@@ -1,0 +1,28 @@
+models:
+  - type: main
+    engine: openai
+    # Fixed from the original gemini-1.5-flash (retired - all Gemini
+    # 1.x calls now return a 404), AND fixed from engine: google (NeMo
+    # 0.24's built-in "default" framework has no native base_url for
+    # the "google" provider - it only ships one for openai/nim/
+    # nvidia_ai_endpoints/ollama; using "google" requires installing
+    # langchain-google-genai, which pulls in langchain-core 1.x and
+    # conflicts with this project's pinned langchain==0.3.7 stack).
+    #
+    # Instead, this points at Gemini's own OpenAI-compatible endpoint
+    # (a real, documented Google API surface) using engine: openai -
+    # no extra dependency, no conflict, verified to initialize cleanly.
+    model: gemini-3.5-flash-lite
+    api_key_env_var: GEMINI_API_KEY
+    parameters:
+      base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+
+rails:
+  output:
+    flows:
+      - check response with controlplane
+
+# customer_support profile: synchronous, strict (see
+# app/decision_engine.py's USE_CASE_PROFILES) - this is the
+# customer-facing surface, so a bad answer can't go out even
+# momentarily. min_entailment_to_pass: 0.5

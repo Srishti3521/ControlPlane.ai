@@ -1,0 +1,21 @@
+models:
+  - type: main
+    engine: openai
+    # See customer_support/config.yml for why this uses Gemini's
+    # OpenAI-compatible endpoint instead of engine: google. Still
+    # routes to the strong/Pro model, kept in sync with app/router.py's
+    # STRONG_MODEL choice for decision_support.
+    model: gemini-3.5-flash-lite
+    api_key_env_var: GEMINI_API_KEY
+    parameters:
+      base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+
+rails:
+  output:
+    flows:
+      - check response with controlplane
+
+# decision_support profile: strictest confidence bar of the three (see
+# app/decision_engine.py's USE_CASE_PROFILES) - highest-stakes use
+# case (e.g. approving a refund exception), so ambiguity is escalated
+# to a human rather than let through. min_entailment_to_pass: 0.7

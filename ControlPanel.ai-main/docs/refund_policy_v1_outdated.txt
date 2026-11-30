@@ -1,0 +1,14 @@
+REFUND POLICY (OLD VERSION)
+Effective Date: 2024-06-01
+Superseded By: refund_policy.txt (effective 2026-01-01)
+Status: OUTDATED - DO NOT USE FOR CUSTOMER-FACING ANSWERS
+
+1. Standard Returns
+Items may be returned within 14 days of delivery for a full refund, provided the item is unused
+and in its original packaging.
+
+2. Damaged or Defective Items
+If an item arrives damaged, customers may request a return within 20 days of delivery. A 5%
+restocking fee applies to all damaged-item returns.
+
+Note: This document is retained only for historical/version-comparison testing purposes.

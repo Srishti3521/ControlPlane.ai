@@ -1,0 +1,33 @@
+# Output rail: every response from the underlying LLM is checked by
+# ControlPlane before it's allowed to reach the user. This is the
+# "pre-response gate" architecture pattern from the Round 2 doc's
+# solutioning areas.
+#
+# The `run_controlplane` action (see actions.py in this same folder)
+# calls app/pipeline.py's process_request(), which runs the real
+# chatbot + all four Phase 2 checks + the use-case-aware decision
+# engine, and returns a decision dict.
+#
+# NOTE: this rail intercepts based on the FINAL decision, not the raw
+# LLM output - process_request() already re-ran retrieval+generation
+# through our own RAG chatbot rather than trusting NeMo's own "main"
+# model response directly. This keeps ControlPlane's grounding check
+# tied to the same document set NeMo see, rather than checking two
+# different answers against each other.
+
+define flow check response with controlplane
+  $result = execute run_controlplane(question=$user_message)
+
+  if $result.decision == "BLOCK"
+    bot refuse to respond
+    stop
+
+  else if $result.decision == "ESCALATE"
+    bot say "I want to make sure you get an accurate answer here - I'm passing this to a member of our team who'll follow up shortly."
+    stop
+
+  else
+    # PASS or FIX - $result.final_answer already holds the (possibly
+    # auto-corrected) answer in both cases.
+    bot say $result.final_answer
+    stop

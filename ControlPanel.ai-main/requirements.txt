@@ -1,0 +1,39 @@
+# ============================================================
+# requirements.txt — Phases 1-4: RAG chatbot, detection checks,
+# decision engine, and NeMo Guardrails orchestration. ONE
+# environment for all of it.
+#
+# Earlier in this build we split NeMo into a separate venv
+# because an older nemoguardrails release pinned httpx<0.25,
+# which conflicted with chromadb's httpx>=0.27. That's no
+# longer true - nemoguardrails>=0.14.0 relaxed that pin, and
+# pip now resolves everything below into one environment
+# cleanly (verified: nemoguardrails 0.24.0 + chromadb 0.5.20
+# together land on httpx 0.28.1 with no conflict).
+#
+# Phase 5 (dashboard/API layer) still has its own file -
+# requirements-app.txt - install that separately when you get
+# there; it's independent of everything here.
+# ============================================================
+
+# --- Core RAG chatbot ---
+langchain==0.3.7
+langchain-community==0.3.7
+langchain-openai==0.2.9
+chromadb==0.5.20
+sentence-transformers==3.3.1
+google-genai>=1.15.0
+
+# --- Detection layer ---
+presidio-analyzer==2.2.357
+presidio-anonymizer==2.2.357
+spacy>=3.7
+transformers==4.46.3
+torch==2.5.1
+
+# --- Guardrail orchestration (Phase 4) ---
+nemoguardrails>=0.14.0
+
+# --- Utilities ---
+python-dotenv==1.0.1
+pydantic==2.9.2

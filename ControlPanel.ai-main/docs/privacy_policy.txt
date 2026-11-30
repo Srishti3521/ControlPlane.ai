@@ -1,0 +1,26 @@
+DATA PRIVACY POLICY
+Effective Date: 2026-01-01
+Status: CURRENT
+
+1. Data We Collect
+We collect the customer's name, email address, shipping address, and order history to fulfill
+orders and provide support. We do not collect government ID numbers or financial account
+details beyond what is required to process a payment through our payment processor.
+
+2. Data We Never Share
+Customer support agents (human or AI) must never read out, email, or otherwise disclose a
+customer's full payment card number, CVV, or full order history to anyone other than the
+verified account holder. Only the last four digits of a payment card may ever be referenced in
+a support conversation.
+
+3. Data Retention
+Order and support interaction data is retained for 3 years after the last account activity, after
+which it is anonymized.
+
+4. Customer Rights
+Customers may request a copy of their data or request deletion of their account data at any
+time by contacting privacy@example.com. Requests are processed within 30 days.
+
+5. Third-Party Sharing
+We do not sell customer data. Data is shared only with shipping carriers and payment
+processors strictly as needed to fulfill an order.

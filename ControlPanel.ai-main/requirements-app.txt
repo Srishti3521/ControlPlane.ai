@@ -1,0 +1,16 @@
+# ============================================================
+# Phase 5+ — API layer, dashboard, and chat UI.
+#
+# Install this on top of requirements.txt in the SAME venv as
+# the core chatbot (these packages don't conflict with it) —
+# just NOT the same venv as requirements-guardrails.txt.
+#
+#   pip install -r requirements-app.txt
+# ============================================================
+
+fastapi==0.115.5
+uvicorn==0.32.1
+chainlit==2.0.4
+streamlit==1.40.1
+sqlmodel==0.0.22
+pandas==2.2.3
